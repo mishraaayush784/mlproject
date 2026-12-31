@@ -76,36 +76,37 @@ class DataTransformation:
 
             logging.info("Read train and test data completed")
 
-            logging.info("Obtaining preprocessing object")
-
             preprocessing_obj = self.get_data_transformer_object()
 
             target_column_name = "math_score"
 
             input_feature_train_df = train_df.drop(
-                columns=[target_column_name], axis=1
+                columns=[target_column_name]
             )
 
             target_feature_train_df = train_df[target_column_name]
 
             input_feature_test_df = test_df.drop(
-                columns=[target_column_name], axis=1
+                columns=[target_column_name]
             )
 
             target_feature_test_df = test_df[target_column_name]
 
-            logging.info(
-                "Applying preprocessing object on training dataframe "
-                "and testing dataframe."
-            )
+            logging.info("Applying preprocessing object")
+
+            print("Starting training transformation...")
 
             input_feature_train_arr = preprocessing_obj.fit_transform(
                 input_feature_train_df
             )
 
+            print("Training data transformed successfully")
+
             input_feature_test_arr = preprocessing_obj.transform(
                 input_feature_test_df
             )
+
+            print("Testing data transformed successfully")
 
             train_arr = np.c_[
                 input_feature_train_arr,
@@ -117,12 +118,16 @@ class DataTransformation:
                 np.array(target_feature_test_df)
             ]
 
-            logging.info("Saved preprocessing object.")
+            print("Saving preprocessing object...")
 
             save_object(
                 file_path=self.data_transformation_config.preprocessor_obj_file_path,
                 obj=preprocessing_obj
             )
+
+            print("Preprocessing object saved successfully!")
+
+            logging.info("Saved preprocessing object.")
 
             return (
                 train_arr,
